@@ -1,9 +1,9 @@
 class Minitart < Formula
   desc "GitHub Actions runners on your own Mac, every job in a fresh Tart VM"
   homepage "https://minitart.rovira.sh"
-  url "https://github.com/zurfyx/minitart/releases/download/v0.1.29/minitart-0.1.29.tar.gz"
-  version "0.1.29"
-  sha256 "6d96de448276f006466d7c6bd8cdcc33c72d175db1997c24bf2c8b5b6396aad5"
+  url "https://github.com/zurfyx/minitart/releases/download/v0.1.30/minitart-0.1.30.tar.gz"
+  version "0.1.30"
+  sha256 "1be5c4674d57c32da26e3bbae4661f45fa2fd877c37cd43faf61d9c38b899c98"
   license "MIT"
 
   depends_on arch: :arm64
