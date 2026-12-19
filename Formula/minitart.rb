@@ -1,9 +1,9 @@
 class Minitart < Formula
   desc "GitHub Actions runners on your own Mac, every job in a fresh Tart VM"
   homepage "https://minitart.dev"
-  url "https://github.com/zurfyx/minitart/releases/download/v0.1.47/minitart-0.1.47.tar.gz"
-  version "0.1.47"
-  sha256 "bf7846d935f88a2c6852622b8274d1b47dab6b6dabf177d83c8a4ec9a5e535a0"
+  url "https://github.com/zurfyx/minitart/releases/download/v0.1.48/minitart-0.1.48.tar.gz"
+  version "0.1.48"
+  sha256 "1588b1feadd74a81f74fa6e67dc4f84da521f68e1ab07d5df7b54ec13f3ac206"
   license "MIT"
 
   depends_on arch: :arm64
