@@ -1,9 +1,9 @@
 class Minitart < Formula
   desc "GitHub Actions runners on your own Mac, every job in a fresh Tart VM"
   homepage "https://minitart.dev"
-  url "https://github.com/zurfyx/minitart/releases/download/v0.1.48/minitart-0.1.48.tar.gz"
-  version "0.1.48"
-  sha256 "1588b1feadd74a81f74fa6e67dc4f84da521f68e1ab07d5df7b54ec13f3ac206"
+  url "https://github.com/zurfyx/minitart/releases/download/v0.1.49/minitart-0.1.49.tar.gz"
+  version "0.1.49"
+  sha256 "511f7561d13849ece9d104233144439d077117b0832a386cace2571170bc8463"
   license "MIT"
 
   depends_on arch: :arm64
@@ -28,8 +28,10 @@ class Minitart < Formula
       the parts that need your password. `minitart doctor` alone only looks.
       The whole setup, step by step: #{opt_pkgshare}/docs/setup.md
 
-      To upgrade, run `minitart upgrade` rather than `brew upgrade`: it waits
-      for running jobs, and puts Softnet's permission back afterwards.
+      To upgrade, run `minitart upgrade`: it waits for running jobs, and upgrades
+      Tart and Softnet with it. After a plain `brew upgrade`, minitart restarts
+      by itself once its running jobs end. Do not run `brew services restart`
+      while jobs run: it does not wait for them.
     EOS
   end
 
