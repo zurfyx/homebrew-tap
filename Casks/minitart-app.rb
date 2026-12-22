@@ -1,6 +1,6 @@
 cask "minitart-app" do
-  version "0.1.2"
-  sha256 "34648d3d30813a1a5fa5472f48da8c1567c1a31e5dc2c650d445b21a5511987d"
+  version "0.1.3"
+  sha256 "bd9b8243693cf7e27c6d05e1a581808f847ba58af9d0f317aff53e00e1d02f59"
 
   url "https://github.com/zurfyx/minitart/releases/download/app-v#{version}/minitart-app-#{version}.zip"
   name "minitart"
