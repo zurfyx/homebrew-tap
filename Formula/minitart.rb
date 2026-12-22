@@ -1,9 +1,9 @@
 class Minitart < Formula
   desc "GitHub Actions runners on your own Mac, every job in a fresh Tart VM"
   homepage "https://minitart.dev"
-  url "https://github.com/zurfyx/minitart/releases/download/v0.1.50/minitart-0.1.50.tar.gz"
-  version "0.1.50"
-  sha256 "7ab3898401d6f530cce120886fa415de11c6be5fbcd22ab9ffa86306dd05809b"
+  url "https://github.com/zurfyx/minitart/releases/download/v0.1.51/minitart-0.1.51.tar.gz"
+  version "0.1.51"
+  sha256 "dbfd3294e59f34384640031c1a3167734684332c4aa39816f1310c6613b52b21"
   license "MIT"
 
   depends_on arch: :arm64
@@ -21,12 +21,13 @@ class Minitart < Formula
 
   def caveats
     <<~EOS
-      One command sets the rest up:
-        minitart doctor --fix
+      Start it:
+        minitart start
 
-      It installs Tart and Softnet from their tap if they are missing, and does
-      the parts that need your password. `minitart doctor` alone only looks.
-      The whole setup, step by step: #{opt_pkgshare}/docs/setup.md
+      The first time, it lists what it changes on this Mac, and asks first. Then
+      it starts the service for you, and opens the dashboard: you do not need the
+      `brew services start` that Homebrew names below.
+      More: #{opt_pkgshare}/docs/setup.md
 
       To upgrade, run `minitart upgrade`: it waits for running jobs, and upgrades
       Tart and Softnet with it. After a plain `brew upgrade`, minitart restarts
