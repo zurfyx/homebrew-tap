@@ -18,6 +18,39 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Run each README install command on a clean Mac
+        run: |
+          set -eu
+          # A user's first command clones the tap from GitHub: hand it this commit instead.
+          git config --global url."file://$GITHUB_WORKSPACE".insteadOf https://github.com/zurfyx/homebrew-tap
+          commands="$RUNNER_TEMP/commands"
+          grep '^brew install ' README.md > "$commands"
+          for file in Formula/*.rb Casks/*.rb; do
+            name=$(basename "$file" .rb)
+            grep -Eq "^brew install (.* )?zurfyx/tap/$name( |\$)" README.md ||
+              { echo "::error::README.md has no install command for $name"; exit 1; }
+            # A package still on its all-zero template checksum has nothing to install.
+            if grep -Eq 'sha256 "0{64}"' "$file"; then sed -Ei '' "\\#zurfyx/tap/$name( |\$)#d" "$commands"; fi
+          done
+          while read -r command; do
+            echo "::group::$command"
+            if [ -d "$(brew --repository zurfyx/tap)" ] || brew trust | grep zurfyx/; then
+              echo "::error::The tap is already here or trusted, so this would not test a first install"; exit 1
+            fi
+            $command < /dev/null
+            tap=$(brew --repository zurfyx/tap)
+            test "$(git -C "$tap" rev-parse HEAD)" = "$(git rev-parse HEAD)"
+            # Back to a Mac that has never seen the tap.
+            for file in Casks/*.rb Formula/*.rb; do
+              name=$(basename "$file" .rb)
+              case "$file" in Casks/*) type=--cask ;; *) type=--formula ;; esac
+              if brew list "$type" "$name" > /dev/null 2>&1; then brew uninstall "$type" "$name"; fi
+              brew untrust "$type" "zurfyx/tap/$name"
+            done
+            brew untap zurfyx/tap
+            echo "::endgroup::"
+          done < "$commands"
+          git config --global --unset-all url."file://$GITHUB_WORKSPACE".insteadOf
       - name: Validate every formula
         run: |
           set -eu
