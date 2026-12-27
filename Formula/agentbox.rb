@@ -2,9 +2,9 @@ class Agentbox < Formula
   desc "Run personal Claude Code and Codex sessions in a pinned container runtime"
   homepage "https://github.com/zurfyx/agentbox"
   # Source template only: release automation renders these three identity lines for the tap.
-  url "https://github.com/zurfyx/agentbox/releases/download/v0.1.75/agentbox-0.1.75.tar.gz"
-  version "0.1.75"
-  sha256 "ded1dd3d5980cc6528654b0e93cb5131d0e19922c2b30b29e05ee640600dbe3d"
+  url "https://github.com/zurfyx/agentbox/releases/download/v0.1.76/agentbox-0.1.76.tar.gz"
+  version "0.1.76"
+  sha256 "df8376118df379bec1b363f58f19a005c6ebac422941aec5ca42b018e962fa3e"
   license "MIT"
 
   depends_on "jq"
